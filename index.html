@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Achadinhos com Desconto · Ofertas do dia</title>
+<meta name="description" content="Os achadinhos com desconto de verdade que aparecem nos nossos vídeos, todos num só lugar. Atualizado todo dia.">
+<meta name="theme-color" content="#FFE600">
+<meta property="og:title" content="Achadinhos com Desconto · Ofertas do dia">
+<meta property="og:description" content="Ofertas selecionadas com desconto de verdade. Atualizado todo dia.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png">
+<style>
+  :root{--amarelo:#FFE600;--amarelo2:#FFC400;--azul:#1F5FD6;--azul-esc:#0E3E9A;--verm:#E8262A;--tinta:#16181D;--cinza:#5E6470;--linha:#E7E8EC;--fundo:#F6F6F4;--card:#fff;--raio:16px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{overflow-x:hidden;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--fundo);color:var(--tinta);line-height:1.4}
+  a{color:inherit;text-decoration:none}
+  .topo{background:linear-gradient(160deg,#FFF27A 0%,var(--amarelo) 55%,var(--amarelo2) 100%);padding:28px 20px 72px;text-align:center}
+  .topo img{width:88px;height:88px;border-radius:22px;box-shadow:0 8px 24px rgba(138,106,0,.28);background:#fff}
+  .topo h1{font-size:clamp(24px,6vw,34px);font-weight:900;letter-spacing:-.5px;margin-top:14px}
+  .topo p{color:#3b3a2c;margin-top:6px;font-size:15px}
+  .topo .atual{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.65);padding:5px 12px;border-radius:999px}
+  .barra{max-width:1080px;margin:-48px auto 0;padding:0 16px;position:sticky;top:8px;z-index:5}
+  .busca{background:var(--card);border-radius:var(--raio);box-shadow:0 6px 24px rgba(20,20,30,.10);padding:12px}
+  .busca input{width:100%;border:1.5px solid var(--linha);border-radius:12px;padding:12px 14px;font-size:16px;outline:none;font-family:inherit}
+  .busca input:focus{border-color:var(--azul)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--tinta)}
+  .chip.ativo{background:var(--tinta);border-color:var(--tinta);color:#fff}
+  main{max-width:1080px;margin:0 auto;padding:8px 16px 40px}
+  .dia h2{font-size:20px;font-weight:800;margin:28px 4px 14px;text-transform:none}
+  .dia h2::first-letter{text-transform:uppercase}
+  .dia h2 small{font-size:13px;font-weight:600;color:var(--cinza);margin-left:6px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:14px}
+  .card{background:var(--card);border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);display:flex;flex-direction:column;min-width:0;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,20,30,.10)}
+  .foto{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#fff;border-bottom:1px solid var(--linha)}
+  .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px}
+  .selo{position:absolute;top:10px;left:10px;background:var(--verm);color:#fff;font-weight:900;font-size:15px;padding:5px 10px;border-radius:10px;box-shadow:0 3px 10px rgba(232,38,42,.35)}
+  .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .cat{font-size:11.5px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.6px}
+  .card h3{font-size:15px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+  .precos s{color:var(--cinza);font-size:13px;display:block}
+  .precos strong{font-size:24px;font-weight:900;letter-spacing:-.5px}
+  .meta{display:flex;gap:10px;font-size:12.5px;color:var(--cinza)}
+  .meta .nota{color:#B57900;font-weight:700}
+  .btn{margin-top:auto;display:block;text-align:center;background:var(--azul);color:#fff;font-weight:800;font-size:15px;padding:12px;border-radius:12px;transition:background .15s}
+  .btn:hover{background:var(--azul-esc)}
+  .codigo{border:1.5px dashed #C9CCD3;background:#FAFAFB;border-radius:10px;padding:8px;font-size:12.5px;color:var(--cinza);cursor:pointer;font-family:inherit}
+  .codigo b{color:var(--tinta);letter-spacing:.5px}
+  .codigo span{color:var(--azul);font-weight:700;margin-left:4px}
+  .codigo.ok span{color:#14853B}
+  .curto{display:none}.codigo i{font-style:normal}
+  .vazio{display:none;text-align:center;color:var(--cinza);padding:40px 0}
+  footer{max-width:1080px;margin:0 auto;padding:22px 20px 40px;color:var(--cinza);font-size:12.5px;text-align:center;border-top:1px solid var(--linha)}
+  footer p+p{margin-top:6px}
+  @media (max-width:520px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.info{padding:10px}.card h3{font-size:13.5px}.precos strong{font-size:19px}.btn{font-size:13.5px;padding:10px}.codigo{font-size:11.5px;padding:7px 4px}.codigo i,.longo{display:none}.curto{display:inline}.foto img{padding:8px}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <img src="logo.png" alt="Achadinhos com Desconto">
+  <h1>Achadinhos com Desconto</h1>
+  <p>As ofertas dos nossos vídeos, todas num só lugar. Toque e compre com desconto.</p>
+  <span class="atual">Atualizado em 11/12, 09:59</span>
+</header>
+<div class="barra">
+  <div class="busca">
+    <input id="q" type="search" placeholder="Buscar produto ou código do vídeo…" autocomplete="off" aria-label="Buscar">
+    <div class="chips" id="chips">
+      <button class="chip ativo" data-cat="">Tudo</button>
+      <button class="chip" data-cat="#achadinhos">Achadinhos</button>
+      <button class="chip" data-cat="#moda">Moda</button>
+      <button class="chip" data-cat="#esporte">Esporte</button>
+    </div>
+  </div>
+</div>
+<main>
+    <section class="dia">
+      <h2>Ofertas de hoje <small>5 ofertas</small></h2>
+      <div class="grade">
+      <article class="card" data-cat="#achadinhos" data-busca="creatina monohidratada max titanium sem sabor 100g x3ph94-mbx9">
+        <a class="foto" href="https://meli.la/1tkKtU8" target="_blank" rel="sponsored nofollow noopener">
+          <img src="https://http2.mlstatic.com/D_NQ_NP_697835-MLA117269994412_102026-O.jpg" alt="Creatina Monohidratada Max Titanium Sem Sabor 100g" loading="lazy" referrerpolicy="no-referrer">
+          <span class="selo">-70%</span>
+        </a>
+        <div class="info">
+          <span class="cat">Achadinhos</span>
+          <h3>Creatina Monohidratada Max Titanium Sem Sabor 100g</h3>
+          <div class="precos">
+            <s>R$ 71,82</s>
+            <strong>R$ 21,50</strong>
+          </div>
+          <div class="meta"><span class="nota">★ 4,9</span><span>+100 mil vendidos</span></div>
+          <a class="btn" href="https://meli.la/1tkKtU8" target="_blank" rel="sponsored nofollow noopener"><span class="longo">Ver no Mercado Livre</span><span class="curto">Ver oferta</span></a>
+          <button class="codigo" type="button" data-codigo="X3PH94-MBX9" title="Copiar código"><i>Código: </i><b>X3PH94-MBX9</b> <span>copiar</span></button>
+        </div>
+      </article>
+      <article class="card" data-cat="#moda" data-busca="tênis new balance academia corrida caminhada macio full new balance preto preto 40 br x3ph94-z4z9">
+        <a class="foto" href="https://meli.la/1b7KdTr" target="_blank" rel="sponsored nofollow noopener">
+          <img src="https://http2.mlstatic.com/D_NQ_NP_807530-MLB123272759769_122026-O.jpg" alt="Tênis New Balance Academia Corrida Caminhada Macio Full New Balance Preto Preto 40 Br" loading="lazy" referrerpolicy="no-referrer">
+          <span class="selo">-70%</span>
+        </a>
+        <div class="info">
+          <span class="cat">Moda</span>
+          <h3>Tênis New Balance Academia Corrida Caminhada Macio Full New Balance Preto Preto 40 Br</h3>
+          <div class="precos">
+            <s>R$ 332,90</s>
+            <strong>R$ 99,87</strong>
+          </div>
+          <div class="meta"><span>+1 mil vendidos</span></div>
+          <a class="btn" href="https://meli.la/1b7KdTr" target="_blank" rel="sponsored nofollow noopener"><span class="longo">Ver no Mercado Livre</span><span class="curto">Ver oferta</span></a>
+          <button class="codigo" type="button" data-codigo="X3PH94-Z4Z9" title="Copiar código"><i>Código: </i><b>X3PH94-Z4Z9</b> <span>copiar</span></button>
+        </div>
+      </article>
+      <article class="card" data-cat="#achadinhos" data-busca="refletor led 200w holofote bivolt prova d&#39;água cor branco frio 6500k x3ph94-lrnu">
+        <a class="foto" href="https://meli.la/1mnFWEQ" target="_blank" rel="sponsored nofollow noopener">
+          <img src="https://http2.mlstatic.com/D_NQ_NP_993375-MLA112854255007_062026-O.jpg" alt="Refletor Led 200w Holofote Bivolt Prova D&#39;água Cor Branco Frio 6500k" loading="lazy" referrerpolicy="no-referrer">
+          <span class="selo">-62%</span>
+        </a>
+        <div class="info">
+          <span class="cat">Achadinhos</span>
+          <h3>Refletor Led 200w Holofote Bivolt Prova D&#39;água Cor Branco Frio 6500k</h3>
+          <div class="precos">
+            <s>R$ 79,98</s>
+            <strong>R$ 29,99</strong>
+          </div>
+          <div class="meta"><span class="nota">★ 4,5</span><span>+10 mil vendidos</span></div>
+          <a class="btn" href="https://meli.la/1mnFWEQ" target="_blank" rel="sponsored nofollow noopener"><span class="longo">Ver no Mercado Livre</span><span class="curto">Ver oferta</span></a>
+          <button class="codigo" type="button" data-codigo="X3PH94-LRNU" title="Copiar código"><i>Código: </i><b>X3PH94-LRNU</b> <span>copiar</span></button>
+        </div>
+      </article>
+      <article class="card" data-cat="#moda" data-busca="tênis casual kappa zenit masculino unissex conforto x3ph94-nwy7">
+        <a class="foto" href="https://meli.la/1dfzxEU" target="_blank" rel="sponsored nofollow noopener">
+          <img src="https://http2.mlstatic.com/D_NQ_NP_692628-MLB119722648743_102026-O.jpg" alt="Tênis Casual Kappa Zenit Masculino Unissex Conforto" loading="lazy" referrerpolicy="no-referrer">
+          <span class="selo">-60%</span>
+        </a>
+        <div class="info">
+          <span class="cat">Moda</span>
+          <h3>Tênis Casual Kappa Zenit Masculino Unissex Conforto</h3>
+          <div class="precos">
+            <s>R$ 229,99</s>
+            <strong>R$ 89,99</strong>
+          </div>
+          <div class="meta"><span class="nota">★ 4,7</span><span>+100 mil vendidos</span></div>
+          <a class="btn" href="https://meli.la/1dfzxEU" target="_blank" rel="sponsored nofollow noopener"><span class="longo">Ver no Mercado Livre</span><span class="curto">Ver oferta</span></a>
+          <button class="codigo" type="button" data-codigo="X3PH94-NWY7" title="Copiar código"><i>Código: </i><b>X3PH94-NWY7</b> <span>copiar</span></button>
+        </div>
+      </article>
+      <article class="card" data-cat="#esporte" data-busca="top lupo loba fitness confortável ótima sustentação academia x3ph94-38sq">
+        <a class="foto" href="https://meli.la/1i4dWbH" target="_blank" rel="sponsored nofollow noopener">
+          <img src="https://http2.mlstatic.com/D_NQ_NP_690710-MLB118739205774_102026-O.jpg" alt="Top Lupo Loba Fitness Confortável Ótima Sustentação Academia" loading="lazy" referrerpolicy="no-referrer">
+          <span class="selo">-51%</span>
+        </a>
+        <div class="info">
+          <span class="cat">Esporte</span>
+          <h3>Top Lupo Loba Fitness Confortável Ótima Sustentação Academia</h3>
+          <div class="precos">
+            <s>R$ 78,99</s>
+            <strong>R$ 38,67</strong>
+          </div>
+          <div class="meta"><span class="nota">★ 4,9</span><span>+10 mil vendidos</span></div>
+          <a class="btn" href="https://meli.la/1i4dWbH" target="_blank" rel="sponsored nofollow noopener"><span class="longo">Ver no Mercado Livre</span><span class="curto">Ver oferta</span></a>
+          <button class="codigo" type="button" data-codigo="X3PH94-38SQ" title="Copiar código"><i>Código: </i><b>X3PH94-38SQ</b> <span>copiar</span></button>
+        </div>
+      </article>
+      </div>
+    </section>
+  <p class="vazio" id="vazio">Nenhuma oferta encontrada.</p>
+</main>
+<footer>
+  <p><b>Publicidade · links de afiliado.</b> Ao comprar por estes links, podemos ganhar uma comissão, sem custo extra para você.</p>
+  <p>Preços e estoque podem mudar a qualquer momento; confira na loja antes de comprar. Não somos o Mercado Livre nem vendemos os produtos.</p>
+</footer>
+<script>
+  const q=document.getElementById('q'),chips=document.getElementById('chips'),vazio=document.getElementById('vazio');let cat='';
+  function filtrar(){const t=q.value.trim().toLowerCase();let n=0;
+    document.querySelectorAll('.dia').forEach(s=>{let v=0;s.querySelectorAll('.card').forEach(c=>{const ok=(!cat||c.dataset.cat===cat)&&(!t||c.dataset.busca.includes(t));c.style.display=ok?'':'none';if(ok)v++});s.style.display=v?'':'none';n+=v});
+    vazio.style.display=n?'none':'block'}
+  q.addEventListener('input',filtrar);
+  chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('ativo',x===b));cat=b.dataset.cat;filtrar()});
+  document.addEventListener('click',async e=>{const b=e.target.closest('.codigo');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.codigo);b.classList.add('ok');b.querySelector('span').textContent='copiado ✓';setTimeout(()=>{b.classList.remove('ok');b.querySelector('span').textContent='copiar'},1800)}catch{}});
+</script>
+</body>
+</html>
